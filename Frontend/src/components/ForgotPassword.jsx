@@ -28,7 +28,7 @@ export default function ForgotPassword() {
     }
     try {
       setLoading(true);
-      const res = await axios.post("http://localhost:5000/api/auth/forgot-password", { email });
+      const res = await axios.post("/api/auth/forgot-password", { email });
       setLoading(false);
       if (res.data && res.data.ok) {
         setMessage({ type: "success", text: "OTP sent to your email." });
@@ -52,7 +52,7 @@ export default function ForgotPassword() {
     }
     try {
       setLoading(true);
-      const res = await axios.post("http://localhost:5000/api/auth/verify-otp", { email, otp });
+      const res = await axios.post("/api/auth/verify-otp", { email, otp });
       setLoading(false);
       if (res.data && res.data.ok) {
         setMessage({ type: "success", text: "OTP verified. Set a new password." });
@@ -70,7 +70,7 @@ export default function ForgotPassword() {
     if (resendTimer > 0) return;
     try {
       setLoading(true);
-      const res = await axios.post("http://localhost:5000/api/auth/forgot-password", { email });
+      const res = await axios.post("/api/auth/forgot-password", { email });
       setLoading(false);
       if (res.data && res.data.ok) {
         setMessage({ type: "success", text: "OTP resent to your email." });
@@ -97,7 +97,7 @@ export default function ForgotPassword() {
     }
     try {
       setLoading(true);
-      const res = await axios.post("http://localhost:5000/api/auth/reset-password", {
+      const res = await axios.post("/api/auth/reset-password", {
         email,
         otp,
         newPassword,

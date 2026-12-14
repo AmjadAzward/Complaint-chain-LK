@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 242" role="img" aria-label="Complaint ChainLK — Public service reporting in Sri Lanka">
+ <defs>
+  <linearGradient id="sky"><stop stop-color="#10284d"/><stop offset="1" stop-color="#086874"/></linearGradient>
+  <pattern id="roads" patternUnits="userSpaceOnUse" width="92" height="72" patternTransform="rotate(-28)"><path d="M0 0H92V72H0Z" fill="none" stroke="#bafcff" stroke-width="4"/></pattern>
+ </defs>
+ <rect width="1080" height="242" rx="22" fill="url(#sky)"/>
+ <path fill="url(#roads)" opacity=".14" d="M690 0H1050Q1080 0 1080 30V212Q1080 242 1050 242H595Z"/>
+ <path d="M655 242l84-46 52 24 102-55 68 31 119-63" stroke="#ffbd59" stroke-width="6" fill="none" stroke-dasharray="12 8"/>
+ <path fill="#28dec3" d="M893 178Q831 115 831 87a62 62 0 1 1 124 0Q955 115 893 178"/>
+ <path d="M860 85l24 24 43-46" stroke="#10284d" stroke-width="15" fill="none"/>
+ <g font-family="Arial, sans-serif" x="54">
+ <text x="54" y="60" font-size="17" letter-spacing="4" font-weight="bold" fill="#ffcd79">SRI LANKA</text>
+ <text x="50" y="137" font-size="66" font-weight="bold" fill="white">Complaint <tspan fill="#46ead3">ChainLK</tspan></text>
+ <text x="54" y="190" font-size="24" fill="#d7ecff">Report local issues and track their progress</text>
+ </g>
+</svg>

@@ -33,7 +33,7 @@ function LocationMarker({ onLocationSelect, selectedLocation }) {
   return position ? <Marker position={position} /> : null;
 }
 
-export default function LocationPicker({ onPick, selectedLocation }) {
+export default function LocationPicker({ onPick, selectedLocation, zoom = 16 }) {
   return (
     <div className="w-full h-64 rounded-md overflow-hidden shadow-inner mb-4">
       <MapContainer
@@ -42,7 +42,7 @@ export default function LocationPicker({ onPick, selectedLocation }) {
             ? [selectedLocation.lat, selectedLocation.lng]
             : [7.8731, 80.7718]
         } // Center Sri Lanka default or selected location
-        zoom={16}
+        zoom={zoom}
         style={{ height: "100%", width: "100%" }}
         scrollWheelZoom={true}
       >

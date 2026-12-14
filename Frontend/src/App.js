@@ -1,5 +1,6 @@
 import React from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import Preview from "./components/Preview";
 import Home from "./components/Citizen/Home";
 import About from "./components/Citizen/About";
 import ContactUs from "./components/Citizen/ContactUs";
@@ -26,6 +27,12 @@ import FileUpload from "./components/Citizen/FileUpload";
 import ProtectedRoute from "./components/ProtectedRoute";
 
 function App() {
+  const [preview, setPreview] = React.useState(true);
+  React.useEffect(() => {
+    fetch("/api/health").then(res => res.json())
+      .then(data => setPreview(!data.ready)).catch(() => setPreview(true));
+  }, []);
+  if (preview) return <Preview />;
   return (
     <Router>
       <Routes>
@@ -153,7 +160,7 @@ function App() {
           }
         />
         <Route path="/file-upload" element={<FileUpload />} />
-        <Route path="/locationPick" element={<LocationTrack />} />
+        <Route path="/locationPick" element={<LocationTrack onPick={() => {}} />} />
 
       </Routes>
     </Router>

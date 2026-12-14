@@ -11,7 +11,7 @@ warnings.filterwarnings("ignore")
 image_path = sys.argv[1]
 
 # Load your classification model
-model = YOLO("runs\\classify\\demo_classifier\\weights\\best.pt")  # Update path if needed
+model = YOLO(os.path.join("runs", "classify", "demo_classifier", "weights", "best.pt"))
 
 # Run inference
 results = model(image_path, verbose=False)

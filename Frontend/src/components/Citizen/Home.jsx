@@ -125,7 +125,7 @@ const handleSubmit = async (e) => {
       const imageData = new FormData();
       imageData.append("image", selectedFile);
 
-      const detectionResponse = await fetch("http://localhost:5000/api/yolo/detect", {
+      const detectionResponse = await fetch("/api/yolo/detect", {
         method: "POST",
         body: imageData,
       });
@@ -187,7 +187,7 @@ const handleSubmit = async (e) => {
     if (storedUser?.userId) formData.append("userId", storedUser.userId);
 
     // Step 5: Submit complaint
-    const response = await fetch("http://localhost:5000/api/complaints/submit", {
+    const response = await fetch("/api/complaints/submit", {
       method: "POST",
       body: formData,
     });

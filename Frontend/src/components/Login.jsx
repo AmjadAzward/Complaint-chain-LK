@@ -23,7 +23,7 @@ export default function Login() {
     }
 
     try {
-      const response = await axios.post("http://localhost:5000/api/citizen/login", {
+      const response = await axios.post("/api/citizen/login", {
         email,
         password,
       });

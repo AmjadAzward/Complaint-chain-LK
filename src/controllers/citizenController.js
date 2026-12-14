@@ -1,4 +1,4 @@
-import { db, storage } from "../config/firebase.js"; // Firebase Admin setup
+import { db } from "../config/firebase.js"; // Firebase Admin setup
 import bcrypt from "bcryptjs";
 import { v4 as uuidv4 } from "uuid";
 import multer from "multer";
@@ -14,26 +14,6 @@ export const loginCitizen = async (req, res) => {
     if (!email || !password)
       return res.status(400).json({ message: "Email and password are required" });
 
-    // ✅ 1. Hardcoded admin fallback (ignores DB check)
-    if (email === "admin@gmail.com" && password === "admin123") {
-      const token = jwt.sign(
-        { userId: "admin-default", email: email, role: "admin" },
-        process.env.JWT_SECRET,
-        { expiresIn: "1d" }
-      );
-
-      return res.json({
-        token,
-        user: {
-          userId: "admin-default",
-          email: email,
-          role: "admin",
-          name: "Administrator",
-        },
-      });
-    }
-
-    // ✅ 2. Normal DB-based login for regular users
     const usersRef = db.collection("users");
     const snapshot = await usersRef.where("email", "==", email).get();
 

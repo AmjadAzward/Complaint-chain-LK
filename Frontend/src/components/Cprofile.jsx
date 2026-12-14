@@ -145,7 +145,7 @@ export default function CompleteProfile() {
   useEffect(() => {
     const fetchUser = async () => {
       try {
-        const res = await axios.get(`http://localhost:5000/api/citizen/${userId}`);
+        const res = await axios.get(`/api/citizen/${userId}`);
         const data = res.data;
         setFormData({
           firstName: data.firstName || "",
@@ -221,7 +221,7 @@ export default function CompleteProfile() {
     if (["nic", "email", "phone"].includes(name)) {
       try {
         if (!nextValue) return;
-        const res = await axios.post(`http://localhost:5000/api/citizen/check-${name}`, { [name]: nextValue, userId });
+        const res = await axios.post(`/api/citizen/check-${name}`, { [name]: nextValue, userId });
         if (res.data.exists) {
           setServerMessage({ type: "error", text: `${name.toUpperCase()} already exists!` });
         } else {
@@ -242,7 +242,7 @@ export default function CompleteProfile() {
     ev.preventDefault();
     setVerifyError("");
     try {
-      const res = await axios.post(`http://localhost:5000/api/citizen/verify-password`, { userId, password: currentPasswordInput });
+      const res = await axios.post(`/api/citizen/verify-password`, { userId, password: currentPasswordInput });
       if (res.data && res.data.ok) {
         setShowVerifyModal(false);
         setIsEditingPassword(true);
@@ -317,7 +317,7 @@ const handleChangePassword = async () => {
   }
 
   try {
-    const res = await axios.post("http://localhost:5000/api/citizen/change-password", {
+    const res = await axios.post("/api/citizen/change-password", {
       userId,
       currentPassword: currentPasswordInput,
       newPassword,
@@ -368,7 +368,7 @@ const handleChangePassword = async () => {
     if (isEditingPassword) payload.append("password", newPassword);
 
     try {
-      const response = await axios.put(`http://localhost:5000/api/citizen/update/${userId}`, payload, {
+      const response = await axios.put(`/api/citizen/update/${userId}`, payload, {
         headers: { "Content-Type": "multipart/form-data" },
       });
       setServerMessage({ type: "success", text: response.data.message || "Profile updated!" });

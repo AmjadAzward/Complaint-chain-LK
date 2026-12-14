@@ -1,0 +1,10 @@
+{
+  "framework": null,
+  "installCommand": "npm ci && npm --prefix Frontend ci",
+  "buildCommand": "CI=false npm --prefix Frontend run build",
+  "outputDirectory": "Frontend/build",
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api" },
+    { "source": "/((?!api/).*)", "destination": "/index.html" }
+  ]
+}

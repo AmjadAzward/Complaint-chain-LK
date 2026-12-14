@@ -1,0 +1,5 @@
+*.pt
+*.pptx
+Frontend/build
+**/node_modules
+.env*

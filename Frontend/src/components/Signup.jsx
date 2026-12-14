@@ -147,7 +147,7 @@ function CitizenSignup() {
     if (Object.keys(validationErrors).length === 0 && emailAvailable !== false) {
       try {
         const response = await axios.post(
-          "http://localhost:5000/api/citizen/signup",
+          "/api/citizen/signup",
           formData
         );
         if (response.status === 201) {
@@ -180,7 +180,7 @@ function CitizenSignup() {
       try {
         setCheckingEmail(true);
         const response = await axios.post(
-          "http://localhost:5000/api/citizen/check-email",
+          "/api/citizen/check-email",
           { email }
         );
         setEmailAvailable(response.data.available);
