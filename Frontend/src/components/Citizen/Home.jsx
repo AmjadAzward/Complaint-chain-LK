@@ -7,7 +7,6 @@ import { useDropzone } from 'react-dropzone';
 import FileUpload from "../Citizen/FileUpload"; // adjust path if different
 import LocationPicker from "../Citizen/LocationPicker"; // adjust path!
 import AddressAutocomplete from "../Citizen/AddressAutocomplete"; // adjust path!
-import { useLocation as useRouterLocation } from "react-router-dom";
 
 
 // Font Awesome imports
@@ -40,11 +39,10 @@ import {
   faLinkedinIn
 } from '@fortawesome/free-brands-svg-icons';
 
-const ComplaintChainLK = () => {
+const ComplaintChainLK = ({ preview = false }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const complaintFormRef = useRef(null);
   const [pickedLocation, setPickedLocation] = useState(null); // for map/location picker
-  const routerLocation = useRouterLocation(); // for current URL path
   const location = useLocation(); // ✅ get current path
  const [file, setFile] = useState(null);
   const [description, setDescription] = useState("");
@@ -53,8 +51,6 @@ const ComplaintChainLK = () => {
   const [category, setCategory] = useState("");
 const [selectedFile, setSelectedFile] = useState(null);
 
-  console.log(routerLocation.pathname); // safe to use
-  console.log(pickedLocation); // the location picked by user
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 0);
     window.addEventListener("scroll", handleScroll);
@@ -110,6 +106,7 @@ const [isSubmitting, setIsSubmitting] = useState(false);
 
 const handleSubmit = async (e) => {
   e.preventDefault();
+  if (preview) return;
 
   if (!description || !category || !pickedLocation) {
     setMessage({ type: "error", text: "Please fill all required fields." });
@@ -230,7 +227,7 @@ const handleSubmit = async (e) => {
     <>
       <nav
         id="main-navbar"
-        className={`sticky top-0 transition-all duration-300 container mx-auto px-12 py-6 flex justify-between items-center ${window.scrollY > 0
+        className={`sticky top-0 transition-all duration-300 container mx-auto px-5 lg:px-12 py-6 flex justify-between items-center ${isScrolled
           ? "bg-slate-800 text-white [&_*]:text-white shadow-lg backdrop-blur bg-opacity-95"
           : "bg-white text-slate-900 shadow-sm"
           }`}
@@ -245,10 +242,16 @@ const handleSubmit = async (e) => {
           <img
             src={logoImage}
             alt="Complaint ChainLK logo"
-            className="w-40 h-14"
+            className="w-28 h-auto"
           />
         </div>
 
+        {preview ? (
+          <div className="text-sm text-right">
+            <strong>Citizen preview</strong>
+            <Link className="block underline" to="/">Back to sign up</Link>
+          </div>
+        ) : <>
         {/* Links */}
         <div className="hidden md:flex items-center space-x-8">
           {[
@@ -280,6 +283,7 @@ const handleSubmit = async (e) => {
             />
           </Link>
         </div>
+        </>}
       </nav>
 
       {/* Hero Section */}
@@ -291,7 +295,7 @@ const handleSubmit = async (e) => {
                 style={{
                   fontFamily: '"Segoe UI", sans-serif',
                   fontWeight: 900,
-                  fontSize: '80px',
+                  fontSize: 'clamp(42px, 7vw, 80px)',
                   lineHeight: '110%',
                   letterSpacing: 0,
                 }}
@@ -308,19 +312,19 @@ const handleSubmit = async (e) => {
                   className="bg-blue-600 text-white px-8 py-4 rounded-lg font-semibold hover:bg-blue-700 shadow-lg hover:shadow-xl transition duration-300 flex items-center justify-center gap-3"
                   onClick={() => complaintFormRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}
                 >
-                  <FontAwesomeIcon icon={faPlusCircle} className="text-xl" /> Submit Complaint
+                  <FontAwesomeIcon icon={faPlusCircle} className="text-xl" /> {preview ? "Try the complaint form" : "Submit Complaint"}
                 </button>
-                <Link to="/ComplaintTrack">
+                {!preview && <Link to="/ComplaintTrack">
                   <button className="bg-transparent border-2 border-blue-600 text-blue-600 px-8 py-4 rounded-lg font-semibold hover:bg-blue-600 hover:text-white shadow-md hover:shadow-xl transition duration-300 flex items-center justify-center gap-3">
                     <FontAwesomeIcon icon={faSearch} className="text-xl" /> My Complaint
                   </button>
-                </Link>
+                </Link>}
               </div>
             </div>
             <div className="md:w-1/2 shadow-lg rounded-xl overflow-hidden transform hover:scale-105 transition-transform duration-500">
               <img
                 src={ch}
-                alt="Diverse citizens using smartphones"
+                alt="Complaint key on a keyboard"
                 className="w-full h-auto object-cover"
               />
             </div>
@@ -344,7 +348,7 @@ const handleSubmit = async (e) => {
 
       {/* Complaint Categories */}
       <section className="py-16 bg-gray-50">
-        <div className="container mx-auto px-12">
+        <div className="container mx-auto px-5 lg:px-12">
           <h2 className="text-3xl font-extrabold text-center mb-12 text-gray-900">Common Complaint Categories</h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {[
@@ -357,7 +361,7 @@ const handleSubmit = async (e) => {
               { icon: faBuildingIcon, title: "Public Buildings", desc: "Maintenance, accessibility" },
               { icon: faEllipsisH, title: "Other Issues", desc: "Not listed above" }
             ].map(({ icon, title, desc }, i) => (
-              <Link key={i} to="/complaint" className="group">
+              <Link key={i} to={preview ? "#complaintSubmission" : "/complaint"} onClick={preview ? () => complaintFormRef.current?.scrollIntoView() : undefined} className="group">
                 <div className="bg-white p-8 rounded-xl shadow-md hover:shadow-xl border border-transparent hover:border-blue-600 transition-all duration-300 cursor-pointer text-center">
                   <div className="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-blue-600 transition-colors duration-300">
                     <FontAwesomeIcon icon={icon} className="text-blue-600 group-hover:text-white text-2xl" />
@@ -371,10 +375,10 @@ const handleSubmit = async (e) => {
         </div>
       </section>
 
-      {/* Recently Resolved Complaints */}
+      {/* Resolved complaints */}
       <section className="py-16" style={{ background: "var(--light-color)" }}>
-        <div className="container mx-auto px-12">
-          <h2 className="text-3xl font-bold mb-8 text-gray-800">Recently Resolved Complaints</h2>
+        <div className="container mx-auto px-5 lg:px-12">
+          <h2 className="text-3xl font-bold mb-8 text-gray-800">{preview ? "Sample resolved complaints" : "Recently Resolved Complaints"}</h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {/* Card 1 */}
             <div className="complaint-card bg-white rounded-lg shadow-md overflow-hidden border border-gray-100 transition duration-300 hover:shadow-lg">
@@ -401,12 +405,8 @@ const handleSubmit = async (e) => {
                   </div>
                 </div>
               </div>
-              <div className="h-40 bg-gray-100 relative overflow-hidden">
-                <img
-                  src="https://placehold.co/400x200"
-                  alt="Water gushing out from a broken pipe on a city street with people gathered around"
-                  className="w-full h-full object-cover"
-                />
+              <div className="h-28 grid place-items-center bg-blue-50 text-blue-700">
+                <FontAwesomeIcon icon={faTint} className="text-4xl" />
               </div>
             </div>
 
@@ -435,12 +435,8 @@ const handleSubmit = async (e) => {
                   </div>
                 </div>
               </div>
-              <div className="h-40 bg-gray-100 relative overflow-hidden">
-                <img
-                  src="https://placehold.co/400x200"
-                  alt="Overflowing garbage bins in a residential area with bags piled up on the sidewalk"
-                  className="w-full h-full object-cover"
-                />
+              <div className="h-28 grid place-items-center bg-emerald-50 text-emerald-700">
+                <FontAwesomeIcon icon={faTrash} className="text-4xl" />
               </div>
             </div>
 
@@ -469,29 +465,25 @@ const handleSubmit = async (e) => {
                   </div>
                 </div>
               </div>
-              <div className="h-40 bg-gray-100 relative overflow-hidden">
-                <img
-                  src="https://placehold.co/400x200"
-                  alt="Deep pothole in the middle of a busy road with vehicles driving around it"
-                  className="w-full h-full object-cover"
-                />
+              <div className="h-28 grid place-items-center bg-amber-50 text-amber-700">
+                <FontAwesomeIcon icon={faRoad} className="text-4xl" />
               </div>
             </div>
           </div>
           <div className="text-center mt-8">
-            <Link to="/complaint">
+            <Link to={preview ? "#complaintSubmission" : "/complaint"} onClick={preview ? () => complaintFormRef.current?.scrollIntoView() : undefined}>
               <button className="bg-blue-600 text-white px-8 py-3 rounded-md font-medium hover:bg-blue-700 transition">
-                View All Complaints
+                {preview ? "Try the complaint form" : "View All Complaints"}
               </button>
             </Link>
           </div>
         </div>
       </section>
 
-<section id="complaintSubmission" ref={complaintFormRef} className="py-16 bg-gray-100">
-  <div className="container mx-auto px-12">
+<section id="complaintSubmission" ref={complaintFormRef} className="scroll-mt-28 py-16 bg-gray-100">
+  <div className="container mx-auto px-5 lg:px-12">
     <h2 className="text-3xl font-bold text-center mb-12 text-gray-800">
-      Submit a Complaint in 3 Easy Steps
+      {preview ? "Try the complaint form" : "Submit a Complaint in 3 Easy Steps"}
     </h2>
 
     <div className="bg-white rounded-lg shadow-xl overflow-hidden max-w-4xl mx-auto">
@@ -561,7 +553,7 @@ const handleSubmit = async (e) => {
           {/* Location */}
           <div className="mb-8">
             <label className="block text-gray-700 font-medium mb-2">Location</label>
-            <LocationPicker
+            <LocationPicker zoom={preview ? 7 : 16}
               selectedLocation={pickedLocation}
               onPick={(loc) =>
                 setPickedLocation({
@@ -639,9 +631,9 @@ const handleSubmit = async (e) => {
             <button
   type="submit"
   className="bg-gray-700 text-white px-8 py-3 rounded-md font-bold hover:bg-gray-800 transition"
-  disabled={isSubmitting}
+  disabled={preview || isSubmitting}
 >
-  {isSubmitting ? "Detecting & Submitting..." : "Submit Complaint"}
+  {preview ? "Preview only · Submission offline" : isSubmitting ? "Detecting & Submitting..." : "Submit Complaint"}
 </button>
 
           </div>
@@ -654,7 +646,7 @@ const handleSubmit = async (e) => {
 
       {/* Benefits Section */}
       <section className="py-16">
-        <div className="container mx-auto px-12">
+        <div className="container mx-auto px-5 lg:px-12">
           <h2 className="text-3xl font-bold text-center mb-12">Benefits of Complaint ChainLK</h2>
           <div className="grid md:grid-cols-3 gap-8">
             {/* For Citizens */}
@@ -695,8 +687,12 @@ const handleSubmit = async (e) => {
       </section>
 
       {/* Footer */}
-      <footer className="bg-slate-900/90 text-white py-10">
-        <div className="max-w-4xl mx-auto px-12 py-6">
+      {preview ? (
+        <footer className="bg-slate-900 p-6 text-center text-white">
+          <Link to="/" className="underline">Back to sign up</Link>
+        </footer>
+      ) : <footer className="bg-slate-900/90 text-white py-10">
+        <div className="max-w-4xl mx-auto px-5 lg:px-12 py-6">
           <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-8">
             {/* Logo and Description */}
             <div className="md:w-1/3">
@@ -762,7 +758,7 @@ const handleSubmit = async (e) => {
             &copy; 2025 Complaint ChainLK. All rights reserved.
           </div>
         </div>
-      </footer>
+      </footer>}
     </>
   );
 };

@@ -1,7 +1,8 @@
+import AccountNotice from "./AccountNotice";
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 
-export default function ForgotPassword() {
+export default function ForgotPassword({ offline }) {
   const [step, setStep] = useState("request"); // request | verify | reset | done
   const [email, setEmail] = useState("");
   const [otp, setOtp] = useState("");
@@ -118,8 +119,10 @@ export default function ForgotPassword() {
   };
 
   return (
-    <div style={{ maxWidth: 520, margin: "3rem auto", padding: 20, background: "#fff", borderRadius: 12 }}>
-      <h2 style={{ marginTop: 0 }}>Forgot Password</h2>
+    <main className="min-h-screen grid place-items-center bg-slate-100 p-3">
+    <div className="w-full max-w-md bg-white p-8 rounded-2xl shadow-lg [&_input]:border [&_input]:rounded-lg [&_button]:bg-blue-700 [&_button]:text-white [&_button]:rounded-lg">
+      <img src={require("../images/logo1.png")} alt="Complaint ChainLK" className="w-32 mx-auto mb-5" />
+      <h2 className="text-center text-2xl font-semibold mb-5">Forgot Password</h2>
 
       {message.text && (
         <div style={{ padding: 10, borderRadius: 6, marginBottom: 12, background: message.type === "success" ? "#e8f5e9" : "#fdecea", color: message.type === "success" ? "#2e7d32" : "#b71c1c" }}>
@@ -127,12 +130,15 @@ export default function ForgotPassword() {
         </div>
       )}
 
+      {offline && <AccountNotice />}
       {step === "request" && (
+        <fieldset disabled={offline} className="min-w-0 disabled:opacity-75">
         <form onSubmit={requestOtp}>
           <label style={{ display: "block", marginBottom: 8 }}>Email</label>
           <input value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" style={{ width: "100%", padding: 8, marginBottom: 12 }} />
           <button type="submit" disabled={loading} style={{ padding: "8px 12px" }}>{loading ? "Sending..." : "Send OTP"}</button>
         </form>
+        </fieldset>
       )}
 
       {step === "verify" && (
@@ -173,6 +179,8 @@ export default function ForgotPassword() {
           <p>Password updated. Redirecting to login...</p>
         </div>
       )}
+      <a className="block text-center mt-5 text-blue-700" href="/login">Back to login</a>
     </div>
+    </main>
   );
 }

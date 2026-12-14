@@ -10,7 +10,7 @@
 
 **A public service reporting platform for Sri Lanka**
 
-[Live preview](https://complaint-chain-lk.vercel.app) · [Figma prototype](https://www.figma.com/design/CpJX5fU4TYha0R9fdfkGC4/Project_Final?node-id=0-1) · [Local setup](#local-setup) · [Deployment](#deployment)
+[Account screens](https://complaint-chain-lk.vercel.app) · [Citizen preview](https://complaint-chain-lk.vercel.app/preview) · [Figma prototype](https://www.figma.com/design/CpJX5fU4TYha0R9fdfkGC4/Project_Final?node-id=0-1) · [Local setup](#local-setup) · [Deployment](#deployment)
 
 </div>
 
@@ -19,7 +19,7 @@
 Complaint ChainLK helps residents describe problems such as road damage or missed waste collection and pinpoint them on a map.
 
 > [!NOTE]
-> In the live preview, select a location, describe an issue and add photos. Refreshing clears the draft. Accounts, submission and tracking are offline.
+> In the [citizen preview](https://complaint-chain-lk.vercel.app/preview), select a location, describe an issue and add photos. Refreshing clears the draft. Accounts, submission and tracking are offline.
 
 | Project area | Purpose |
 | --- | --- |

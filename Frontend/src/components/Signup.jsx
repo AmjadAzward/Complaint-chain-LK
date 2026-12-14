@@ -1,3 +1,4 @@
+import AccountNotice from "./AccountNotice";
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
@@ -17,7 +18,7 @@ const styles = {
   card: {
     background: "#fff",
     borderRadius: "18px",
-    padding: "32px 36px",
+    padding: "24px clamp(18px, 5vw, 36px)",
     width: "100%",
     maxWidth: "520px",
     boxShadow: "0 12px 28px rgba(0,0,0,0.15)",
@@ -25,7 +26,7 @@ const styles = {
     transition: "transform 0.2s ease, box-shadow 0.2s ease",
   },
   logo: { marginBottom: "14px", textAlign: "center" },
-  logoImg: { height: "80px", width: "80px", margin: "0 auto" },
+  logoImg: { height: "auto", width: "130px", margin: "0 auto" },
   header: {
     fontWeight: "700",
     fontSize: "1.7rem",
@@ -97,7 +98,7 @@ const styles = {
   availabilityText: { fontSize: "0.8rem", marginTop: "4px" },
 };
 
-function CitizenSignup() {
+function CitizenSignup({ offline }) {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [errors, setErrors] = useState({});
@@ -234,6 +235,8 @@ function CitizenSignup() {
           </div>
         )}
 
+        {offline && <AccountNotice />}
+        <fieldset disabled={offline} className="min-w-0 disabled:opacity-75">
         <form onSubmit={handleSignUp}>
           <div style={styles.inputWrapper}>
             <input
@@ -345,6 +348,7 @@ function CitizenSignup() {
             Sign up
           </button>
         </form>
+        </fieldset>
 
         <div style={styles.bottomText}>
           Already have an account?

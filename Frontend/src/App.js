@@ -1,6 +1,5 @@
 import React from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import Preview from "./components/Preview";
 import Home from "./components/Citizen/Home";
 import About from "./components/Citizen/About";
 import ContactUs from "./components/Citizen/ContactUs";
@@ -32,15 +31,14 @@ function App() {
     fetch("/api/health").then(res => res.json())
       .then(data => setPreview(!data.ready)).catch(() => setPreview(true));
   }, []);
-  if (preview) return <Preview />;
   return (
     <Router>
       <Routes>
-        {/* Public Routes */}
-        <Route path="/" element={<Signup />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/signup" element={<Signup />} />
-        <Route path="/forgot-password" element={<ForgotPassword />} />
+        <Route path="/preview" element={<Home preview />} />
+        <Route path="/" element={<Signup offline={preview} />} />
+        <Route path="/login" element={<Login offline={preview} />} />
+        <Route path="/signup" element={<Signup offline={preview} />} />
+        <Route path="/forgot-password" element={<ForgotPassword offline={preview} />} />
 
         {/* Citizen Routes (Protected) */}
         <Route

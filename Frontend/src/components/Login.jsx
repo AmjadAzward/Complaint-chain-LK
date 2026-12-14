@@ -1,10 +1,11 @@
+import AccountNotice from "./AccountNotice";
 import React, { useState } from "react";
 import logoImage from "../images/logo1.png";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 
-export default function Login() {
+export default function Login({ offline }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -54,16 +55,18 @@ export default function Login() {
 
   return (
     <div
-      className="min-h-screen flex justify-center items-center"
+      className="min-h-screen p-3 flex justify-center items-center"
       style={{ background: "linear-gradient(135deg, #e0e5ec, #f7f9fc)" }}
     >
       <div className="bg-white shadow-lg rounded-2xl p-8 w-full max-w-md text-center">
-        <img src={logoImage} alt="Logo" className="w-20 mx-auto mb-6" />
+        <img src={logoImage} alt="Logo" className="w-32 mx-auto mb-5" />
         <h2 className="text-2xl font-semibold mb-6">Login</h2>
 
         {error && <p className="text-red-500 text-sm mb-4">{error}</p>}
         {success && <p className="text-green-500 text-sm mb-4">{success}</p>}
 
+        {offline && <AccountNotice />}
+        <fieldset disabled={offline} className="min-w-0 disabled:opacity-75">
         <form onSubmit={handleLogin} className="space-y-4">
           <div className="text-left">
             <label className="block text-sm font-medium mb-1">Email</label>
@@ -103,9 +106,10 @@ export default function Login() {
             Login
           </button>
         </form>
+        </fieldset>
 
         <div className="mt-4">
-          <a href="#" className="text-sm text-blue-600 hover:underline">
+          <a href="/forgot-password" className="text-sm text-blue-600 hover:underline">
             Forgot Password?
           </a>
         </div>
